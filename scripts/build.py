@@ -527,7 +527,7 @@ def main():
     pages = []
 
     wage_links = "".join(f'<a class="card guide-card" href="/salary/{w["wage"]}-an-hour/"><strong>${w["wage"]} an hour</strong><span>{money(w["wage"] * 2080)} a year</span></a>' for w in wages)
-    guide_cards = "".join(f'<a class="card guide-card" href="/guides/{slug}/"><strong>{esc(title)}</strong><span>{esc(blurb)}</span></a>' for slug, title, blurb in GUIDES[:3])
+    guide_cards = "".join(f'<a class="card guide-card" href="/guides/{slug}/"><strong>{esc(title)}</strong><span>{esc(blurb)}</span></a>' for slug, title, blurb in GUIDES[:6])
     replacements = {
         "COST_TABLE": cost_table(items),
         "WEEK_GRID": week_grid(25),
@@ -536,7 +536,7 @@ def main():
         "TODAY_LABEL": TODAY_LABEL,
     }
 
-    home_description = "Free price to hours calculator: turn any price into the hours, workdays and weeks of work it costs you, with a true-cost mode that counts only money left after bills."
+    home_description = "Free price to hours calculator: convert money into the hours, workdays and weeks of work a price costs you, with a true-cost mode that counts only money left after bills."
     pages.append(content_page("home", {
         "path": "/", "active": "/", "title": "Price to Hours Calculator: How Many Hours of Work Does It Cost?",
         "og_title": "How many hours of your work does it cost?", "description": home_description,
