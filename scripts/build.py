@@ -10,6 +10,16 @@ SITE = "https://pricetohours.com"
 SITE_NAME = "Price to Hours"
 TODAY = "2026-10-30"
 TODAY_LABEL = "October 30, 2026"
+UPDATED = "2026-12-10"
+UPDATED_LABEL = "December 10, 2026"
+FICA = 0.0765
+STANDARD_DEDUCTION = 16100
+FEDERAL_BRACKETS = [(0, 0.10), (12400, 0.12), (50400, 0.22), (105700, 0.24)]
+STATES = [
+    ("No state income tax (Texas, Florida)", lambda gross: 0),
+    ("Pennsylvania (3.07%)", lambda gross: gross * 0.0307),
+    ("North Carolina (3.99%)", lambda gross: max(0, gross - 12750) * 0.0399),
+]
 AUTHOR = {"@type": "Person", "name": "Jackson Teixeira", "url": f"{SITE}/about/#author"}
 ORGANIZATION = {
     "@type": "Organization",
@@ -287,10 +297,87 @@ def cost_table(items):
         rows.append(f'<tr><th scope="row"><a href="/cost/{item["slug"]}/">{esc(cap(item["name"]))}</a> <span class="muted">{item["price_label"]}</span></th>{cells}</tr>')
     return (
         '<div class="card table-wrap"><table class="cost-table">'
-        f"<caption>US list prices checked on {TODAY_LABEL}, divided by hourly pay before taxes. The coffee is an example price.</caption>"
+        f"<caption>US list prices checked on {UPDATED_LABEL}, divided by hourly pay before taxes. The coffee is an example price.</caption>"
         f'<thead><tr><th scope="col">Item</th>{head_cells}</tr></thead>'
         f"<tbody>{''.join(rows)}</tbody></table></div>"
     )
+
+
+def federal_tax(gross):
+    taxable = max(0, gross - STANDARD_DEDUCTION)
+    tax = 0
+    for index, (floor, rate) in enumerate(FEDERAL_BRACKETS):
+        ceiling = FEDERAL_BRACKETS[index + 1][0] if index + 1 < len(FEDERAL_BRACKETS) else math.inf
+        tax += max(0, min(taxable, ceiling) - floor) * rate
+    return tax
+
+
+def take_home(gross, state_tax):
+    return gross - federal_tax(gross) - gross * FICA - state_tax(gross)
+
+
+def dollars(value):
+    return f"${round(value):,}"
+
+
+def take_home_section(wage):
+    gross = wage * 2080
+    rows = []
+    for name, state_tax in STATES:
+        net = take_home(gross, state_tax)
+        rows.append(f'<tr><th scope="row">{name}</th><td data-label="Year">{dollars(net)}</td><td data-label="Month">{dollars(net / 12)}</td><td data-label="Per hour">${net / 2080:.2f}</td></tr>')
+    base = take_home(gross, STATES[0][1])
+    return f"""<section class="band">
+        <div class="container section section-stack">
+            <h2 class="section-title">Take-home pay on ${wage} an hour</h2>
+            <p class="prose">Before any state tax, a single person working full time keeps about <b>{dollars(base / 12)} a month</b>. Out of {money(gross)}, federal income tax takes about {dollars(federal_tax(gross))} and Social Security and Medicare take {dollars(gross * FICA)}.</p>
+            <div class="card table-wrap">
+                <table class="cost-table cost-table-compact">
+                    <caption>Estimate for 2026: single, no dependents, <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill">standard deduction of $16,100</a>, 7.65% for <a href="https://www.irs.gov/taxtopics/tc751">Social Security and Medicare</a>, no credits, local taxes, insurance or retirement contributions. State rates: <a href="https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates">Pennsylvania</a>, <a href="https://www.ncdor.gov/taxes-forms/tax-rate-schedules">North Carolina</a>.</caption>
+                    <thead><tr><th scope="col">Where you live</th><th scope="col">Year</th><th scope="col">Month</th><th scope="col">Per hour</th></tr></thead>
+                    <tbody>{''.join(rows)}</tbody>
+                </table>
+            </div>
+            <p class="note">This is an estimate, not tax advice. Your pay stub has your real numbers: <a href="/guides/gross-vs-net-pay/">Gross or net: which pay to use</a> shows how to read them.</p>
+        </div>
+    </section>"""
+
+
+def example_rows(rows):
+    return "".join(f'<div class="example-row"><span>{esc(label)}</span><span>{esc(value)}</span></div>' for label, value in rows)
+
+
+def extras_section(item):
+    extras = item.get("extras")
+    if not extras:
+        return ""
+    if "table" in extras:
+        rows = example_rows(extras["table"])
+    else:
+        rows = example_rows([(label, f"{money(price)}, {hours_short(price / 20)}") if "total" in extras else (label, hours_short(price / 20)) for label, price in extras["rows"]])
+    if extras.get("total"):
+        total = sum(price for _, price in extras["rows"])
+        rows += f'<div class="example-row example-total"><span>{esc(extras["total"])}, at $20 an hour</span><span>{money(round(total, 2))}, {hours_short(total / 20)}</span></div>'
+    blocks = "".join(
+        f'<h2 class="section-title">{esc(section["title"])}</h2>' + "".join(f"<p>{esc(text)}</p>" for text in section["paragraphs"])
+        for section in extras["sections"]
+    )
+    save = ""
+    if item.get("save"):
+        hours = item["price"] / 20
+        pace = example_rows([(f"{n} {'hour' if n == 1 else 'hours'} of pay a week", f"{math.ceil(hours / n)} weeks") for n in (1, 2, 4)])
+        save = f'<h2 class="section-title">How long it takes to save for it</h2><p>At $20 an hour, if you put aside the pay from a few hours each week and buy it without borrowing:</p><div class="example">{pace}</div>'
+    sources = ", ".join(f'<a href="{url}">{esc(name)}</a>' for name, url in extras["sources"])
+    return f"""
+        <section class="section split-main prose">
+            <h2 class="section-title">{esc(extras['title'])}</h2>
+            <p>{esc(extras['intro'])}</p>
+            <div class="example">{rows}</div>
+            {blocks}
+            {save}
+            <p class="note">Extra prices: {sources}, checked {UPDATED_LABEL}. Before sales tax.</p>
+        </section>
+"""
 
 
 def item_page(item, items):
@@ -353,10 +440,10 @@ def item_page(item, items):
                 <p>{esc(item['intro'])}</p>
                 <h2 class="section-title">{esc(item['before_title'])}</h2>
                 {before}
-                <p class="note">Price: {item['price_label']}. {esc(item['price_note'])} Source: <a href="{item['source_url']}">{esc(item['source_name'])}</a>, checked {TODAY_LABEL}. Prices outside the US differ: use the <a href="/">calculator</a> with your local price and currency.</p>
+                <p class="note">Price: {item['price_label']}. {esc(item['price_note'])} Source: <a href="{item['source_url']}">{esc(item['source_name'])}</a>, checked {UPDATED_LABEL}. Prices outside the US differ: use the <a href="/">calculator</a> with your local price and currency.</p>
             </div>
         </section>
-
+{extras_section(item)}
         <section class="section section-stack">
             <div class="ad-container"><div class="vitrine-faixa" data-vitrine-slot="faixa"></div></div>
             <h2 class="section-title">Other things, at $20 an hour</h2>
@@ -374,6 +461,7 @@ def item_page(item, items):
         "og_alt": f"{title_name} = {figure} {unit} of work at $20 an hour",
         "h1": h1,
         "article": True,
+        "modified": UPDATED,
         "scripts": ["/assets/scripts/item.js"],
     }
     page["schema"] = [article_schema(page, description), breadcrumb_schema(crumbs)]
@@ -394,6 +482,7 @@ def wage_page(entry, items):
         f'<li><a href="/cost/{i["slug"]}/">{esc(cap(i["name"]))}</a>: {hours_short(i["price"] / wage)} of work</li>'
         for i in sorted(items, key=lambda x: x["price"])
     )
+    guidance = (SRC / "salary" / f"{wage}.html").read_text().strip()
     others = " ".join(f'<a href="/salary/{w}-an-hour/">${w}</a>' for w in [15, 20, 25, 30, 40, 50] if w != wage)
     crumbs = [("Home", "/"), ("Salary", "/salary/"), (f"${wage} an hour", path)]
     body = f"""<main id="main">
@@ -418,13 +507,13 @@ def wage_page(entry, items):
         </div>
     </section>
 
+    {take_home_section(wage)}
+
     <div class="container">
         <section class="section split">
             <div class="split-main prose">
                 <h2 class="section-title">What ${wage} an hour means</h2>
-                <p>{esc(entry['note'])}</p>
-                <p>These numbers are gross pay. Federal and state income tax, Social Security and Medicare come out before the money reaches you, and how much depends on where you live and your situation. <a href="/guides/gross-vs-net-pay/">Gross or net: which pay to use</a> explains which number to use when you compare prices.</p>
-                <p>Paid time off changes the math too. If your 2,080 hours include paid holidays and vacation, the yearly figure above is what you earn. If you are paid only for hours worked, subtract the weeks you take off.</p>
+                {guidance}
                 <h2 class="section-title">What ${wage} an hour buys, in hours</h2>
                 <ul class="plain-list">{buys}</ul>
                 <div class="ad-container"><div class="vitrine-artigo" data-vitrine-slot="artigo"></div></div>
@@ -446,6 +535,7 @@ def wage_page(entry, items):
         "og_alt": f"${wage} an hour = {money(yearly)} a year before taxes",
         "h1": h1,
         "article": True,
+        "modified": UPDATED,
     }
     page["schema"] = [article_schema(page, description), breadcrumb_schema(crumbs)]
     return page, body
@@ -500,15 +590,15 @@ def cost_hub(items):
     body = f"""<main id="main" class="container section section-stack">
     {breadcrumb_nav(crumbs)}
     <h1 class="article-title">What things cost, in hours of work</h1>
-    <p class="prose">Popular purchases converted into hours of work at six hourly wages, with the current US price and its source. Prices were checked on {TODAY_LABEL}.</p>
+    <p class="prose">Popular purchases converted into hours of work at six hourly wages, with the current US price and its source. Prices were checked on {UPDATED_LABEL}.</p>
     {cost_table(items)}
     <div class="hub-grid">{cards}</div>
     <p class="note">Missing something? Type any price into the <a href="/">calculator</a>.</p>
 </main>"""
     page = {
         "path": "/cost/", "active": "/cost/", "title": "What Things Cost in Hours of Work | Price to Hours",
-        "description": f"Consoles, phones, laptops and subscriptions converted into hours of work at $7.25 to $50 an hour, with US prices checked {TODAY_LABEL}.",
-        "og": "cost", "og_alt": "What things cost in hours of work", "ads": False,
+        "description": f"Consoles, phones, laptops and subscriptions converted into hours of work at $7.25 to $50 an hour, with US prices checked {UPDATED_LABEL}.",
+        "og": "cost", "og_alt": "What things cost in hours of work", "ads": False, "modified": UPDATED,
         "schema": [breadcrumb_schema(crumbs)],
     }
     return page, body
@@ -541,13 +631,14 @@ def main():
         "WAGE_LINKS": wage_links,
         "GUIDE_CARDS": guide_cards,
         "TODAY_LABEL": TODAY_LABEL,
+        "UPDATED_LABEL": UPDATED_LABEL,
     }
 
     home_description = "Free price to hours calculator: convert money into the hours, workdays and weeks of work a price costs you, with a true-cost mode that counts only money left after bills."
     pages.append(content_page("home", {
         "path": "/", "active": "/", "title": "Price to Hours Calculator: How Many Hours of Work Does It Cost?",
         "og_title": "How many hours of your work does it cost?", "description": home_description,
-        "og": "home", "og_alt": "Any price in hours, workdays and weeks of your work",
+        "modified": UPDATED, "og": "home", "og_alt": "Any price in hours, workdays and weeks of your work",
         "scripts": ["/assets/scripts/calculator.js"],
         "schema": [
             {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": f"{SITE}/"},
@@ -583,12 +674,13 @@ def main():
         "pet-cost-in-hours": ("What a Dog or Cat Costs in Hours of Work", "ASPCA estimates for owning a dog or cat, first year and every year after, turned into hours of work per year, per month and over a lifetime.", "What a dog or cat costs in hours of work"),
         "the-hours-test": ("The Hours Test: One Question to Ask Before You Buy", "A simple habit before buying: turn the price into hours of work, compare it with what else those hours buy, and wait a day on big purchases.", "The hours test: one question before you buy"),
     }
+    updated_guides = {"gross-vs-net-pay", "buying-on-credit", "rent-in-hours", "true-cost-of-a-car", "what-a-raise-is-worth"}
     for slug, (title, description, h1) in guide_meta.items():
         crumbs = [("Home", "/"), ("Guides", "/guides/"), (h1, f"/guides/{slug}/")]
         pages.append(content_page(f"guide-{slug}", {
             "path": f"/guides/{slug}/", "active": "/guides/", "title": f"{title} | Price to Hours",
             "og_title": h1, "description": description, "og": f"guide-{slug}", "og_alt": h1, "h1": h1,
-            "article": True, "crumbs": crumbs, "schema": [],
+            "article": True, "modified": UPDATED if slug in updated_guides else TODAY, "crumbs": crumbs, "schema": [],
         }, replacements))
 
     pages.append(content_page("about", {

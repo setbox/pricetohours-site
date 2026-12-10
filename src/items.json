@@ -8,14 +8,63 @@
     "price_note": "US list price for the standard console since September 1, 2026, when Nintendo raised it from $449.99.",
     "source_name": "PC Gamer",
     "source_url": "https://pcgamer.com/hardware/nintendo-is-raising-the-price-of-the-switch-2-later-this-year/",
-    "checked": "2026-10-30",
+    "checked": "2026-12-10",
     "intro": "The Switch 2 is a console people tend to buy once and use for years, often shared by a whole family. That makes it a good candidate for the hours test: the price is clear, and so is the question of how much you will really play.",
     "before_title": "Before you buy it",
     "before": [
       "Count the hours you expect to play in the first year and compare them with the hours of work above. If you will play more hours than you worked to pay for it, most people would call that a fair trade.",
       "The console is only the start. Games, a second controller, a case and the online subscription all come on top, and each one is more time at work. Add them up before you decide, not after.",
       "The price went up $50 in September 2026. If you were waiting for a discount, that wait has already cost you. Holiday bundles that include a game can be the better deal in hours."
-    ]
+    ],
+    "extras": {
+      "title": "What a Switch 2 really costs in the first year",
+      "intro": "Almost nobody stops at the console. This is a modest first year: one game, a second controller for friends, and the online membership.",
+      "rows": [
+        [
+          "Nintendo Switch 2",
+          499.99
+        ],
+        [
+          "Mario Kart World, digital",
+          79.99
+        ],
+        [
+          "Switch 2 Pro Controller",
+          89.99
+        ],
+        [
+          "Nintendo Switch Online, one year",
+          19.99
+        ]
+      ],
+      "total": "First year",
+      "sections": [
+        {
+          "title": "The bundle saves an hour and a half",
+          "paragraphs": [
+            "Nintendo sells the console with Mario Kart World for $549.99. Bought apart, the two come to $579.98, so the bundle saves $29.99. At $20 an hour that is 1.5 hours of work, as long as you wanted that game anyway. A bundle with a game you would not have bought is not a saving. It is $50 spent.",
+            "The Pro Controller is the easiest thing to leave out. The console comes with Joy-Con 2 controllers, so waiting a few months before buying one costs you nothing."
+          ]
+        },
+        {
+          "title": "Split it by the people who play",
+          "paragraphs": [
+            "A family of four sharing one console pays about 6.2 hours of work per person at $20 an hour. A single player who finishes one 40-hour game has already played longer than the 25 hours it took to earn the console. The purchase that hurts is the one that ends up in a drawer, so be honest about what happened to the last console you owned."
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "Nintendo store",
+          "https://www.nintendo.com/us/store/products/nintendo-switch-2-system-123669/"
+        ],
+        [
+          "Nintendo Switch Online",
+          "https://www.nintendo.com/us/online/compare-memberships/"
+        ]
+      ]
+    },
+    "save": true
   },
   {
     "slug": "playstation-5",
@@ -26,50 +75,193 @@
     "price_note": "US list price for the PS5 with a disc drive since April 2, 2026. The Digital Edition costs $599.99 and the PS5 Pro $899.99.",
     "source_name": "PlayStation Blog",
     "source_url": "https://blog.playstation.com/?p=417048",
-    "checked": "2026-10-30",
+    "checked": "2026-12-10",
     "intro": "The PS5 got more expensive in 2026, not cheaper, which breaks the old habit of waiting a couple of years for a console to drop in price. That makes the hours it costs today worth knowing before you buy.",
     "before_title": "Before you buy it",
     "before": [
       "Decide between the disc and Digital editions first. The $50 difference is real hours of work, but disc games can be bought used and resold, while digital games cannot.",
       "Online multiplayer needs a PlayStation Plus subscription, and that is a yearly cost on top of the console. Put a year of it into the calculator as its own purchase.",
       "If you only play a few big games a year, ask whether the hours of work match the hours of play. If they do, buy it without guilt."
-    ]
+    ],
+    "extras": {
+      "title": "What a PS5 really costs in the first year",
+      "intro": "The box has one controller and no game. Here is a first year with one full-price game at an example price of $70, a year of PlayStation Plus Essential and a second DualSense.",
+      "rows": [
+        [
+          "PlayStation 5 with disc drive",
+          649.99
+        ],
+        [
+          "One new game (example price)",
+          70
+        ],
+        [
+          "PlayStation Plus Essential, one year",
+          79.99
+        ],
+        [
+          "Second DualSense controller",
+          74.99
+        ]
+      ],
+      "total": "First year",
+      "sections": [
+        {
+          "title": "Pay for PlayStation Plus by the year",
+          "paragraphs": [
+            "PlayStation Plus Essential costs $10.99 a month or $79.99 for twelve months. Paid monthly, a year comes to $131.88. Choosing the yearly plan saves $51.89, or 2.6 hours of work at $20 an hour, for one click. If you only play single-player games, skip it: you do not need it to play offline."
+          ]
+        },
+        {
+          "title": "Disc or Digital: where the $50 comes back",
+          "paragraphs": [
+            "The Digital Edition saves 2.5 hours of work at $20 an hour on day one. The disc version can earn that back quickly. If you buy two used games a year for $25 less than the digital price, the drive has paid for itself in twelve months. If you only buy digital sales, it never will, and Digital is the cheaper choice.",
+            "The PS5 Pro costs $250 more than the standard console, which is 12.5 more hours of work at $20 an hour. It plays the same games, so the question is whether sharper graphics are worth a day and a half on the job."
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "PlayStation Plus",
+          "https://www.playstation.com/en-us/ps-plus/"
+        ],
+        [
+          "The Shortcut",
+          "https://www.theshortcut.com/p/ps5-cyber-monday-deals-dualsense-no-console-discount"
+        ]
+      ]
+    },
+    "save": true
   },
   {
     "slug": "iphone-17",
     "name": "iPhone 17",
     "phrase": "an iPhone 17",
-    "price": 799,
-    "price_label": "$799",
-    "price_note": "US starting price for the base iPhone 17 with 256GB, the same as the iPhone 16 at launch. The iPhone 17 Pro and Pro Max cost more.",
-    "source_name": "NewsNation",
-    "source_url": "https://digital-release.newsnationnow.com/us-news/iphone-17-cost/",
-    "checked": "2026-10-30",
+    "price": 899,
+    "price_label": "$899",
+    "price_note": "US starting price for the 256GB iPhone 17 with carrier activation, since Apple raised it by $100 on September 9, 2026. Bought unlocked it is $929.",
+    "source_name": "Apple",
+    "source_url": "https://www.apple.com/shop/buy-iphone/iphone-17",
+    "checked": "2026-12-10",
     "intro": "A phone is the one device most people use every day, so the hours it costs are spread over a long time. The question is less whether it is worth it and more whether this one, now, is worth it over the phone you already have.",
     "before_title": "Before you upgrade",
     "before": [
       "Divide the hours of work by the years you expect to keep it. A phone kept for four years costs a quarter of the hours per year compared with one replaced every year.",
       "Monthly installment plans hide the total. Twenty-four small payments still add up to the full price, and sometimes more. Put the full price into the calculator, not the monthly payment.",
       "A case, a charger and AppleCare are extra hours. So is the higher storage tier. Decide what you actually need before you get to the checkout page."
-    ]
+    ],
+    "extras": {
+      "title": "The same phone, kept longer",
+      "intro": "The biggest saving on a phone is not a discount. It is keeping it. Here are the hours of work per year at $20 an hour, depending on how long the $899 phone lasts you.",
+      "table": [
+        [
+          "Replaced after 2 years",
+          "22.5 hours a year"
+        ],
+        [
+          "Replaced after 3 years",
+          "15 hours a year"
+        ],
+        [
+          "Replaced after 4 years",
+          "11.2 hours a year"
+        ],
+        [
+          "Kept 5 years, with one $99 battery",
+          "10 hours a year"
+        ]
+      ],
+      "sections": [
+        {
+          "title": "New phone or new battery?",
+          "paragraphs": [
+            "If your current phone is slow to last the day but otherwise fine, the battery is the likely culprit. Replacing the battery of an iPhone 17 out of warranty costs $99, which is 5 hours of work at $20 an hour. Batteries for older models generally cost the same or less. A new phone costs 45 hours. Before you upgrade, spend the five hours and see whether the other forty are still needed.",
+            "Reasons that a battery will not fix: the phone no longer gets security updates, the camera matters for your work, or the screen is cracked and the repair costs close to what the phone is worth."
+          ]
+        },
+        {
+          "title": "What the price increase means",
+          "paragraphs": [
+            "The iPhone 17 cost $799 until September 2026. The extra $100 is 5 more hours of work at $20 an hour, for exactly the same phone. If you were about to buy, look at refurbished units and at trade-in offers, and count only the trade-in money you would really get. Carrier deals that promise a free phone usually spread the credit over two or three years, and you lose the rest if you leave."
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "MacRumors on the price increase",
+          "https://www.macrumors.com/2026/09/09/apple-raises-iphone-17-prices/"
+        ],
+        [
+          "The Droid Guy on battery prices",
+          "https://thedroidguy.com/iphone-battery-replacement-cost-1297061"
+        ]
+      ]
+    },
+    "save": true
   },
   {
     "slug": "macbook-air",
     "name": "MacBook Air",
     "phrase": "a MacBook Air",
-    "price": 1099,
-    "price_label": "$1,099",
-    "price_note": "US starting price for the 13-inch MacBook Air with the M5 chip and 512GB, released March 11, 2026. The 15-inch model starts at $1,299.",
-    "source_name": "Tom's Hardware",
-    "source_url": "https://www.tomshardware.com/laptops/macbooks/apples-new-macbook-air-gets-m5-and-doubles-starting-storage-base-price-increases-to-usd1-099",
-    "checked": "2026-10-30",
+    "price": 1299,
+    "price_label": "$1,299",
+    "price_note": "US starting price for the 13-inch MacBook Air with the M5 chip, since Apple raised it by $200 on June 25, 2026. The 15-inch model starts at $1,499.",
+    "source_name": "Macworld",
+    "source_url": "https://www.macworld.com/article/3176418/ugh-apples-price-hikes-are-brutal.html",
+    "checked": "2026-12-10",
     "intro": "A laptop is often a work tool, which changes the math. If it helps you earn, the hours it costs come back. If it is mostly for browsing and streaming, a cheaper machine may cost far fewer hours for the same use.",
     "before_title": "Before you buy it",
     "before": [
       "Be honest about what you will do with it. Writing, email and video calls run fine on much cheaper laptops. Editing video or code is where the extra hours start to pay off.",
-      "Students and teachers can buy it for $999 through Apple's education pricing, which saves real hours of work if you qualify.",
+      "Students and teachers can buy it for less through Apple's education store. If you qualify, check that price first: the difference is hours of work you keep.",
       "Laptops last. Divide the hours by the number of years you expect to use it, and compare that with replacing a cheaper laptop sooner."
-    ]
+    ],
+    "extras": {
+      "title": "MacBook Neo, Air 13 or Air 15",
+      "intro": "Apple's cheapest laptop is now the MacBook Neo. Here is what each step up costs in hours of work at $20 an hour.",
+      "rows": [
+        [
+          "MacBook Neo, $699",
+          699
+        ],
+        [
+          "MacBook Air 13-inch, $1,299",
+          1299
+        ],
+        [
+          "MacBook Air 15-inch, $1,499",
+          1499
+        ]
+      ],
+      "sections": [
+        {
+          "title": "Thirty hours between the Neo and the Air",
+          "paragraphs": [
+            "The Air costs $600 more than the Neo. At $20 an hour that is 30 hours of work, close to a full week. If your day is a browser, documents, email and video calls, ask what those 30 hours would buy you before paying for speed you will not notice. If you edit video, compile code or keep dozens of apps open, waiting on a slower machine costs hours too, and the Air can be the cheaper choice over its life.",
+            "The bigger screen is another 10 hours. An external monitor can cost less than that and works with whatever laptop you buy next."
+          ]
+        },
+        {
+          "title": "When the laptop earns its price back",
+          "paragraphs": [
+            "Work tools are the exception to the hours test. Suppose a faster laptop saves you ten minutes every workday. Over 250 days that is almost 42 hours in a year. If those are hours you are paid for, 65 hours of work comes back in a little over a year and a half. If the ten minutes just become scrolling, the laptop is a purchase like any other."
+          ]
+        },
+        {
+          "title": "AppleCare in hours",
+          "paragraphs": [
+            "Coverage for the 13-inch Air costs $79.99 a year. Three years come to $239.97, or 12 hours of work at $20 an hour. It makes sense if a repair bill would force you to borrow. If you could pay for a repair from savings, you can also keep those 12 hours and carry the risk yourself."
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "MacRumors on AppleCare prices",
+          "https://www.macrumors.com/2026/12/04/applecare-price-increase-macs"
+        ]
+      ]
+    },
+    "save": true
   },
   {
     "slug": "netflix",
@@ -80,13 +272,64 @@
     "price_note": "Twelve months of the US ad-free Standard plan at $19.99 a month, the price since the March 2026 increase. The plan with ads costs $8.99 a month and Premium $26.99.",
     "source_name": "TheWrap",
     "source_url": "https://www.thewrap.com/industry-news/business/netflix-price-increase-2026",
-    "checked": "2026-10-30",
+    "checked": "2026-12-10",
     "intro": "Subscriptions feel cheap because you see the monthly price. Over a year they add up, and most people pay for more than one. Looking at a full year in hours makes the cost visible.",
     "before_title": "Before you renew",
     "before": [
       "Check how many hours you actually watched last month. If the hours of work for a year are more than the hours you will watch, the plan with ads or a pause may make more sense.",
       "Rotate services instead of stacking them. One streaming service at a time, switched every few months, can cut the yearly hours of work in half or more.",
       "Do the same test for every subscription you have. Put each one in as a yearly price and add up the hours. The total is often surprising."
-    ]
+    ],
+    "extras": {
+      "title": "Every Netflix plan, in hours a year",
+      "intro": "The plan you pick matters more than whether you subscribe. These are twelve months of each US plan, at $20 an hour.",
+      "rows": [
+        [
+          "Standard with ads, $8.99 a month",
+          107.88
+        ],
+        [
+          "Standard, $19.99 a month",
+          239.88
+        ],
+        [
+          "Premium, $26.99 a month",
+          323.88
+        ],
+        [
+          "Extra member without ads, $9.99 a month",
+          119.88
+        ]
+      ],
+      "sections": [
+        {
+          "title": "What skipping the ads costs",
+          "paragraphs": [
+            "Going from the ad plan to Standard adds $132 a year, or 6.6 hours of work at $20 an hour. Whether that is a good trade depends on how much you watch. If you see four minutes of ads for every hour, an example figure, and watch seven hours a week, the ads take about 24 hours a year. Paying 6.6 hours of work to skip 24 hours of ads is a reasonable deal. Watch one hour a week and it is not: you would work more than you save."
+          ]
+        },
+        {
+          "title": "The stack is the real bill",
+          "paragraphs": [
+            "Netflix is rarely alone. Add Disney+ without ads at $21.49 a month and HBO Max Standard at $18.49, and three video services cost $719.64 a year. At $20 an hour that is 36 hours, almost a full work week. Rotating them, one at a time, costs about a third of that.",
+            "Nothing is lost by leaving. You can come back whenever there is something you want to see, and Netflix keeps your profile for a while after you cancel. Our subscriptions guide has a ten-minute audit for the rest of the list."
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "Netflix plans and pricing",
+          "https://help.netflix.com/en/node/24926/us"
+        ],
+        [
+          "Droid Life on Disney+ prices",
+          "https://www.droid-life.com/2026/09/23/new-disney-price-increase/"
+        ],
+        [
+          "HBO Max plans",
+          "https://help.hbomax.com/us/Answer/Detail/000002547"
+        ]
+      ]
+    }
   }
 ]

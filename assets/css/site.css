@@ -1024,7 +1024,8 @@ fieldset {
   font-size: 21px;
 }
 
-.article-body ul {
+.article-body ul,
+.article-body ol {
   margin: 0;
   padding-left: 24px;
   display: flex;
